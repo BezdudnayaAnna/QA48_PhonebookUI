@@ -1,5 +1,6 @@
 package com.phonebook.tests;
 
+import com.phonebook.data.UserData;
 import com.phonebook.models.User;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
@@ -16,15 +17,16 @@ public class LoginTests extends TestBase {
 
     @Test(priority=1)
     public void loginPositiveTest() {
+        logger.info("Login with data -->"+UserData.EMAIL+ "******"+UserData.PASSWORD);
         app.getUser().clickOnLoginLink();
-        app.getUser().fillRegisterLoginForm(new User().setEmail("pedro12@gmail.com").setPassword("1213141!wW"));
+        app.getUser().fillRegisterLoginForm(new User().setEmail(UserData.EMAIL).setPassword(UserData.PASSWORD));
         app.getUser().clickOnLoginButton();
         Assert.assertTrue(app.getUser().isSignOutPresent());
     }
     @Test(priority=2)
     public void loginNegativeWithoutEmailTest() {
         app.getUser().clickOnLoginLink();
-        app.getUser().fillRegisterLoginForm(new User().setPassword("1213141!wW"));
+        app.getUser().fillRegisterLoginForm(new User().setPassword(UserData.PASSWORD));
         app.getUser().clickOnLoginButton();
         Assert.assertTrue(app.getUser().isAlertDisplayed());
     }

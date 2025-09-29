@@ -1,5 +1,7 @@
 package com.phonebook.tests;
 
+import com.phonebook.data.ContactData;
+import com.phonebook.data.UserData;
 import com.phonebook.models.Contact;
 import com.phonebook.models.User;
 import org.testng.Assert;
@@ -14,17 +16,17 @@ public class DeleteContactsTest extends TestBase {
         }
 
         app.getUser().clickOnLoginLink();
-        app.getUser().fillRegisterLoginForm(new User().setEmail("pedro12@gmail.com").setPassword("1213141!wW"));
+        app.getUser().fillRegisterLoginForm(new User().setEmail(UserData.EMAIL).setPassword(UserData.PASSWORD));
         app.getUser().clickOnLoginButton();
 
         app.getContact().clickOnAddLink();
         app.getContact().fillContactForm(new Contact().
-                setName("Alex").
-                setLastName("Tolstoy").
-                setPhone("1234567890").
-                setEmail("Alex123@gmail.com").
-                setAddress("Alex Tolstoy st4").
-                setDescription("QA"));
+                setName(ContactData.NAME).
+                setLastName(ContactData.LASTNAME).
+                setPhone(ContactData.PHONE).
+                setEmail(ContactData.EMAIL).
+                setAddress(ContactData.ADDRESS).
+                setDescription(ContactData.DESCRIPTION));
         app.getContact().clickOnSaveButton();
     }
 

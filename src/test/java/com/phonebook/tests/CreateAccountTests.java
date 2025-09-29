@@ -1,5 +1,6 @@
 package com.phonebook.tests;
 
+import com.phonebook.data.UserData;
 import com.phonebook.models.User;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
@@ -16,11 +17,10 @@ public class CreateAccountTests extends TestBase {
             app.getUser().clickOnSignOutButton();
         }
     }
-
     @Test(enabled = false)
     public void newUserRegistrationPositiveTest() {
         app.getUser().clickOnLoginLink();
-        app.getUser().fillRegisterLoginForm(new User().setEmail("pedro13@gmail.com").setPassword("1213141!wW"));
+        app.getUser().fillRegisterLoginForm(new User().setEmail(UserData.EMAIL).setPassword(UserData.PASSWORD));
         app.getUser().clickOnRegistrationByButton();
         Assert.assertTrue(app.getUser().isSignOutPresent());
 
@@ -28,7 +28,7 @@ public class CreateAccountTests extends TestBase {
     @Test
     public void existedUserRegistrationNegativeTest() {
         app.getUser().clickOnLoginLink();
-        app.getUser().fillRegisterLoginForm(new User().setEmail("pedro12@gmail.com").setPassword("1213141!wW"));
+        app.getUser().fillRegisterLoginForm(new User().setEmail(UserData.EMAIL).setPassword(UserData.PASSWORD));
         app.getUser().clickOnRegistrationByButton();
         softAssert.assertTrue(app.getUser().isAlertDisplayed());
         softAssert.assertTrue(app.getUser().isErrorMessegePresent());
